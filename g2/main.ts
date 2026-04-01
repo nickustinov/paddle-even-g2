@@ -16,34 +16,34 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
   })
 }
 
-export function createPongActions(setStatus: SetStatus): AppActions {
+export function createPaddleActions(setStatus: SetStatus): AppActions {
   let connected = false
 
   return {
     async connect() {
-      setStatus('Pong: connecting to Even bridge...')
-      appendEventLog('Pong: connect requested')
+      setStatus('Paddle: connecting to Even bridge...')
+      appendEventLog('Paddle: connect requested')
 
       try {
         const bridge = await withTimeout(waitForEvenAppBridge(), 6000)
         await initApp(bridge)
         connected = true
-        setStatus('Pong: connected. Tap to start!')
-        appendEventLog('Pong: connected to bridge')
+        setStatus('Paddle: connected. Tap to start!')
+        appendEventLog('Paddle: connected to bridge')
       } catch (err) {
-        console.error('[pong] connect failed', err)
-        setStatus('Pong: bridge not found.')
-        appendEventLog('Pong: connection failed')
+        console.error('[paddle] connect failed', err)
+        setStatus('Paddle: bridge not found.')
+        appendEventLog('Paddle: connection failed')
       }
     },
 
     async action() {
       if (!connected) {
-        setStatus('Pong: not connected')
+        setStatus('Paddle: not connected')
         return
       }
       startGame()
-      setStatus('Pong: new game!')
+      setStatus('Paddle: new game!')
     },
   }
 }

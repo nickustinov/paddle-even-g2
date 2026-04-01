@@ -1,8 +1,19 @@
 {
-  "package_id": "com.nickustinov.pong",
-  "name": "pong",
+  "package_id": "com.nickustinov.paddle",
+  "name": "Paddle",
   "version": "1.0.0",
-  "description": "Pong game for Even G2 smart glasses",
+  "description": "Paddle game for Even G2 smart glasses",
   "author": "nickustinov",
-  "entrypoint": "index.html"
+  "entrypoint": "index.html",
+  "edition": "202601",
+  "min_app_version": "0.1.0",
+  "min_sdk_version": "0.0.9",
+  "supported_languages": ["en"],
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "n/a",
+      "whitelist": []
+    }
+  ]
 }

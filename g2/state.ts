@@ -1,5 +1,4 @@
 import type { EvenAppBridge } from '@evenrealities/even_hub_sdk'
-import { appendEventLog } from '../_shared/log'
 import { COLS, ROWS, PADDLE_H, BALL_SPEED_INIT } from './layout'
 
 export type GameState = {
@@ -54,32 +53,6 @@ export const game: GameState = {
   over: false,
   rally: 0,
   highScore: 0,
-}
-
-export async function fetchBestScore(): Promise<number> {
-  appendEventLog('Score: fetching best score')
-  const res = await fetch('/api/best-score')
-  appendEventLog(`Score: GET status=${res.status}`)
-  const data = await res.json()
-  appendEventLog(`Score: GET response=${JSON.stringify(data)}`)
-  const score: number = data.score ?? 0
-  if (score > game.highScore) {
-    game.highScore = score
-  }
-  return game.highScore
-}
-
-export async function submitScore(score: number): Promise<void> {
-  appendEventLog(`Score: submitting score=${score}`)
-  const res = await fetch('/api/best-score', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ score }),
-  })
-  appendEventLog(`Score: POST status=${res.status}`)
-  const data = await res.json()
-  appendEventLog(`Score: POST response=${JSON.stringify(data)}`)
-  game.highScore = data.score ?? score
 }
 
 export let bridge: EvenAppBridge | null = null

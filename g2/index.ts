@@ -1,13 +1,13 @@
-import { createPongActions } from './main'
+import { createPaddleActions } from './main'
 import type { AppModule } from '../_shared/app-types'
 
 export const app: AppModule = {
-  id: 'pong',
-  name: 'Pong',
-  pageTitle: 'Pong',
+  id: 'paddle',
+  name: 'Paddle',
+  pageTitle: 'Paddle',
   autoConnect: true,
-  initialStatus: 'Pong ready',
-  createActions: createPongActions,
+  initialStatus: 'Paddle ready',
+  createActions: createPaddleActions,
 }
 
 export default app

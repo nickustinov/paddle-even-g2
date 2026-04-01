@@ -42,7 +42,7 @@ async function loadImage(url: string, name: string): Promise<number[] | null> {
     const buf = await res.arrayBuffer()
     return Array.from(new Uint8Array(buf))
   } catch {
-    appendEventLog(`Pong: failed to load ${name}`)
+    appendEventLog(`Paddle: failed to load ${name}`)
     return null
   }
 }
@@ -287,7 +287,7 @@ export async function showSplash(): Promise<void> {
 export async function initDisplay(): Promise<void> {
   await loadImages()
   await setupSplashPage()
-  appendEventLog('Pong: display initialized')
+  appendEventLog('Paddle: display initialized')
 }
 
 export async function showLoading(): Promise<void> {
@@ -298,7 +298,7 @@ export async function showLoading(): Promise<void> {
       new TextContainerProperty({
         containerID: 1,
         containerName: 'loading',
-        content: 'Pong loading...',
+        content: 'Paddle loading...',
         xPosition: 0,
         yPosition: 0,
         width: DISPLAY_WIDTH,

@@ -1,7 +1,7 @@
 import type { EvenAppBridge } from '@evenrealities/even_hub_sdk'
 import { appendEventLog } from '../_shared/log'
 import { TICK_MS } from './layout'
-import { game, setBridge, resetGame, fetchBestScore, submitScore } from './state'
+import { game, setBridge, resetGame } from './state'
 import { tick } from './game'
 import { initDisplay, pushFrame, showSplash } from './renderer'
 import { onEvenHubEvent, setStartGame } from './events'
@@ -11,7 +11,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 async function gameLoop(): Promise<void> {
-  appendEventLog('Pong: game loop started')
+  appendEventLog('Paddle: game loop started')
   while (game.running) {
     const start = Date.now()
 
@@ -25,10 +25,9 @@ async function gameLoop(): Promise<void> {
   if (game.over) {
     if (game.playerScore >= 7) {
       game.highScore++
-      await submitScore(game.highScore)
     }
     await pushFrame()
-    appendEventLog(`Pong: game over ${game.playerScore}-${game.aiScore}`)
+    appendEventLog(`Paddle: game over ${game.playerScore}-${game.aiScore}`)
   }
 }
 
@@ -37,14 +36,14 @@ export function startGame(): void {
   if (game.over) {
     game.over = false
     void showSplash()
-    appendEventLog('Pong: back to splash')
+    appendEventLog('Paddle: back to splash')
     return
   }
   resetGame()
   void pushFrame().then(() => {
     void gameLoop()
   })
-  appendEventLog('Pong: new game started')
+  appendEventLog('Paddle: new game started')
 }
 
 export async function initApp(appBridge: EvenAppBridge): Promise<void> {
@@ -56,7 +55,6 @@ export async function initApp(appBridge: EvenAppBridge): Promise<void> {
   })
 
   await initDisplay()
-  await fetchBestScore()
   await pushFrame()
-  appendEventLog('Pong: ready. Tap to start.')
+  appendEventLog('Paddle: ready. Tap to start.')
 }

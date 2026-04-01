@@ -1,22 +1,20 @@
 {
-  "name": "pong-even-g2",
+  "name": "paddle-even-g2",
   "version": "1.0.0",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "vite build",
     "preview": "vite preview",
     "qr": "evenhub qr --http --port 5173",
-    "pack": "npm run build && evenhub pack app.json dist -o pong.ehpk"
+    "pack": "npm run build && evenhub pack app.json dist -o paddle.ehpk"
   },
   "dependencies": {
-    "@evenrealities/even_hub_sdk": "^0.0.7",
-    "@jappyjan/even-realities-ui": "^0.0.8",
-    "ioredis": "^5.9.3",
+    "@evenrealities/even_hub_sdk": "^0.0.9",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
-    "@evenrealities/evenhub-cli": "^0.1.5",
+    "@evenrealities/evenhub-cli": "^0.1.9",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.9.3",
