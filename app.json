@@ -1,7 +1,7 @@
 {
   "package_id": "com.nickustinov.paddle",
   "name": "Paddle",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Paddle game for Even G2 smart glasses",
   "author": "nickustinov",
   "entrypoint": "index.html",

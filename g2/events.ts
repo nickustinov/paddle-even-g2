@@ -1,6 +1,6 @@
 import { OsEventTypeList, type EvenHubEvent } from '@evenrealities/even_hub_sdk'
 import { appendEventLog } from '../_shared/log'
-import { game } from './state'
+import { bridge, game } from './state'
 import { movePlayerUp, movePlayerDown } from './game'
 
 let startGameFn: () => void = () => {}
@@ -57,8 +57,15 @@ export function onEvenHubEvent(event: EvenHubEvent): void {
   appendEventLog(`Event: type=${String(eventType)} running=${game.running}`)
 
   switch (eventType) {
-    case OsEventTypeList.CLICK_EVENT:
     case OsEventTypeList.DOUBLE_CLICK_EVENT:
+      // Even Hub submission requirement: double-tap on the root page
+      // (splash / game-over) must invoke the host exit dialogue.
+      if (!game.running) {
+        void bridge?.shutDownPageContainer(1)
+      }
+      break
+
+    case OsEventTypeList.CLICK_EVENT:
       if (!game.running) {
         startGameFn()
       }
