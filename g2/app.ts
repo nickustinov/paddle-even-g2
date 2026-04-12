@@ -22,7 +22,11 @@ async function gameLoop(): Promise<void> {
     await sleep(Math.max(0, TICK_MS - elapsed))
   }
 
-  if (game.over) {
+  if (game.quit) {
+    game.quit = false
+    await showSplash()
+    appendEventLog('Paddle: quit to menu')
+  } else if (game.over) {
     if (game.playerScore >= 7) {
       game.highScore++
       saveHighScore()

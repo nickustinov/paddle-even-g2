@@ -13,6 +13,7 @@ export type GameState = {
   aiScore: number
   running: boolean
   over: boolean
+  quit: boolean
   rally: number
   highScore: number
   aiTargetOffset: number
@@ -43,6 +44,7 @@ export function resetGame(): void {
   game.rally = 0
   game.running = true
   game.over = false
+  game.quit = false
   serveBall()
 }
 
@@ -70,6 +72,7 @@ export const game: GameState = {
   aiScore: 0,
   running: false,
   over: false,
+  quit: false,
   rally: 0,
   highScore: 0,
   aiTargetOffset: 0,
