@@ -256,6 +256,8 @@ function renderGrid(): string {
 // ---------------------------------------------------------------------------
 
 let pushInFlight = false
+let lastPlayerScore = -1
+let lastAiScore = -1
 
 export async function pushFrame(): Promise<void> {
   if (!bridge || !pageSetUp) return
@@ -290,8 +292,8 @@ export async function pushFrame(): Promise<void> {
       return
     }
 
-    // Game page – update grid and scores
-    await Promise.all([
+    // Game page – update grid (scores only when changed)
+    const updates: Promise<unknown>[] = [
       bridge.textContainerUpgrade(
         new TextContainerUpgrade({
           containerID: 2,
@@ -301,7 +303,10 @@ export async function pushFrame(): Promise<void> {
           content: renderGrid(),
         }),
       ),
-      bridge.textContainerUpgrade(
+    ]
+    if (game.playerScore !== lastPlayerScore) {
+      lastPlayerScore = game.playerScore
+      updates.push(bridge.textContainerUpgrade(
         new TextContainerUpgrade({
           containerID: 3,
           containerName: 'p-score',
@@ -309,8 +314,11 @@ export async function pushFrame(): Promise<void> {
           contentLength: 10,
           content: String(game.playerScore),
         }),
-      ),
-      bridge.textContainerUpgrade(
+      ))
+    }
+    if (game.aiScore !== lastAiScore) {
+      lastAiScore = game.aiScore
+      updates.push(bridge.textContainerUpgrade(
         new TextContainerUpgrade({
           containerID: 4,
           containerName: 'ai-score',
@@ -318,8 +326,9 @@ export async function pushFrame(): Promise<void> {
           contentLength: 10,
           content: String(game.aiScore),
         }),
-      ),
-    ])
+      ))
+    }
+    await Promise.all(updates)
   } finally {
     pushInFlight = false
   }

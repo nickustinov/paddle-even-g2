@@ -23,7 +23,7 @@ function moveAI(): void {
   const aiCenter = game.aiY + PADDLE_H / 2
   const target = game.ballY + game.aiTargetOffset
   const diff = target - aiCenter
-  const speed = PADDLE_SPEED * 0.6
+  const speed = PADDLE_SPEED * 0.7
   if (Math.abs(diff) > 0.5) {
     game.aiY += Math.sign(diff) * Math.min(speed, Math.abs(diff))
   }
