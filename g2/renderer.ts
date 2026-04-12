@@ -19,10 +19,10 @@ import { game, bridge } from './state'
 // Unicode characters
 // ---------------------------------------------------------------------------
 
-const EMPTY = '\u25A1'  // □ white square
-const PADDLE = '\u25A6' // ▦
+const EMPTY = '\u3000'  // ideographic space (fullwidth, same width as CJK chars)
+const PADDLE = '\u2588' // █ full block
 const BALL = '\u25CF'   // ●
-const CENTER = '\u2502' // │
+const CENTER = '\u2502' // │ light vertical
 
 // ---------------------------------------------------------------------------
 // Logo image
@@ -153,10 +153,14 @@ async function setupGameOverPage(): Promise<void> {
   await pushImage(gameoverBytes)
 }
 
+const CENTER_X = Math.floor(DISPLAY_WIDTH / 2)
+const SCORE_W = 30
+const SCORE_H = 32
+
 async function setupGamePage(initialContent: string): Promise<void> {
   if (!bridge) return
   const config = {
-    containerTotalNum: 2,
+    containerTotalNum: 4,
     textObject: [
       new TextContainerProperty({
         containerID: 1,
@@ -179,6 +183,31 @@ async function setupGamePage(initialContent: string): Promise<void> {
         height: DISPLAY_HEIGHT,
         isEventCapture: 0,
         paddingLength: 0,
+        borderWidth: 1,
+        borderColor: 10,
+        borderRadius: 4,
+      }),
+      new TextContainerProperty({
+        containerID: 3,
+        containerName: 'p-score',
+        content: String(game.playerScore),
+        xPosition: CENTER_X - 30,
+        yPosition: 0,
+        width: SCORE_W,
+        height: SCORE_H,
+        isEventCapture: 0,
+        paddingLength: 2,
+      }),
+      new TextContainerProperty({
+        containerID: 4,
+        containerName: 'ai-score',
+        content: String(game.aiScore),
+        xPosition: CENTER_X + 20,
+        yPosition: 0,
+        width: SCORE_W,
+        height: SCORE_H,
+        isEventCapture: 0,
+        paddingLength: 2,
       }),
     ],
   }
@@ -216,7 +245,7 @@ function renderGrid(): string {
         row += EMPTY
       }
     }
-    text += row + '\n'
+    text += (r < ROWS - 1) ? row + '\n' : row
   }
 
   return text
@@ -261,16 +290,36 @@ export async function pushFrame(): Promise<void> {
       return
     }
 
-    // Game page – update grid
-    await bridge.textContainerUpgrade(
-      new TextContainerUpgrade({
-        containerID: 2,
-        containerName: 'screen',
-        contentOffset: 0,
-        contentLength: 2000,
-        content: renderGrid(),
-      }),
-    )
+    // Game page – update grid and scores
+    await Promise.all([
+      bridge.textContainerUpgrade(
+        new TextContainerUpgrade({
+          containerID: 2,
+          containerName: 'screen',
+          contentOffset: 0,
+          contentLength: 2000,
+          content: renderGrid(),
+        }),
+      ),
+      bridge.textContainerUpgrade(
+        new TextContainerUpgrade({
+          containerID: 3,
+          containerName: 'p-score',
+          contentOffset: 0,
+          contentLength: 10,
+          content: String(game.playerScore),
+        }),
+      ),
+      bridge.textContainerUpgrade(
+        new TextContainerUpgrade({
+          containerID: 4,
+          containerName: 'ai-score',
+          contentOffset: 0,
+          contentLength: 10,
+          content: String(game.aiScore),
+        }),
+      ),
+    ])
   } finally {
     pushInFlight = false
   }

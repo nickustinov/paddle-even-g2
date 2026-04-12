@@ -15,6 +15,24 @@ export type GameState = {
   over: boolean
   rally: number
   highScore: number
+  aiTargetOffset: number
+}
+
+const HIGH_SCORE_KEY = 'paddle_high_score'
+
+export async function loadHighScore(): Promise<void> {
+  if (!bridge) return
+  const value = await bridge.getLocalStorage(HIGH_SCORE_KEY)
+  if (value) {
+    const parsed = parseInt(value, 10)
+    if (!isNaN(parsed)) game.highScore = parsed
+  }
+}
+
+export function saveHighScore(): void {
+  if (bridge) {
+    void bridge.setLocalStorage(HIGH_SCORE_KEY, String(game.highScore))
+  }
 }
 
 export function resetGame(): void {
@@ -33,6 +51,7 @@ export function serveBall(): void {
   game.ballY = ROWS / 2
   game.ballSpeed = BALL_SPEED_INIT
   game.rally = 0
+  game.aiTargetOffset = 0
   const angle = (Math.random() - 0.5) * Math.PI / 3
   const dir = Math.random() > 0.5 ? 1 : -1
   game.ballDx = dir * Math.cos(angle)
@@ -53,6 +72,7 @@ export const game: GameState = {
   over: false,
   rally: 0,
   highScore: 0,
+  aiTargetOffset: 0,
 }
 
 export let bridge: EvenAppBridge | null = null

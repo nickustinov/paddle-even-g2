@@ -15,10 +15,15 @@ export function movePlayerDown(): void {
   game.playerY = Math.min(ROWS - PADDLE_H, game.playerY + PADDLE_SPEED)
 }
 
+function randomizeAIOffset(): void {
+  game.aiTargetOffset = (Math.random() - 0.5) * PADDLE_H * 1.5
+}
+
 function moveAI(): void {
   const aiCenter = game.aiY + PADDLE_H / 2
-  const diff = game.ballY - aiCenter
-  const speed = PADDLE_SPEED * 0.7
+  const target = game.ballY + game.aiTargetOffset
+  const diff = target - aiCenter
+  const speed = PADDLE_SPEED * 0.6
   if (Math.abs(diff) > 0.5) {
     game.aiY += Math.sign(diff) * Math.min(speed, Math.abs(diff))
   }
@@ -55,6 +60,7 @@ export function tick(): void {
     game.ballDy = Math.sin(angle)
     game.rally++
     game.ballSpeed += BALL_SPEED_INC
+    randomizeAIOffset()
   }
 
   // AI paddle collision (right side)
