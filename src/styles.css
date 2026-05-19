@@ -1,17 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --green: #33ff33;
+  --green-dim: #1a8a1a;
+  --bg: #0a0a0a;
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Press Start 2P', monospace;
+  background: var(--bg);
+  color: var(--green);
   max-width: 480px;
   margin: 0 auto;
   padding: 16px;
+  box-sizing: border-box;
+  min-height: 100vh;
 }
 
-#app h1 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 4px;
+#app {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+#arcade-header {
+  text-align: center;
+  padding: 20px 0;
+  border: 2px solid var(--green-dim);
+  border-radius: 8px;
+}
+
+#title {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 12px;
+  text-shadow: 0 0 10px var(--green);
 }
 
 #status {
-  color: var(--color-tc-2, #7b7b7b);
-  font-size: 0.875rem;
+  font-size: 0.6rem;
+  color: var(--green-dim);
+  text-transform: uppercase;
+}
+
+#coffee-btn {
+  display: block;
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  padding: 16px 24px;
+  background: transparent;
+  border: 2px solid var(--green-dim);
+  border-radius: 8px;
+  color: var(--green);
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+#coffee-btn:hover {
+  border-color: var(--green);
+  background: rgba(51, 255, 51, 0.1);
+  box-shadow: 0 0 12px var(--green-dim);
+}
+
+#coffee-btn:active {
+  background: rgba(51, 255, 51, 0.2);
 }

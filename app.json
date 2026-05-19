@@ -1,7 +1,7 @@
 {
   "package_id": "com.nickustinov.paddle",
   "name": "Paddle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Paddle game for Even G2 smart glasses",
   "author": "nickustinov",
   "entrypoint": "index.html",
@@ -13,7 +13,12 @@
     {
       "name": "network",
       "desc": "n/a",
-      "whitelist": []
+      "whitelist": [
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com",
+        "https://assets.lemonsqueezy.com",
+        "https://store.itsyapps.com"
+      ]
     }
   ]
 }
